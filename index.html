@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Annu Nishad ❤ Vinay Pratap Singh Bishnoi</title>
+
+  <style>
+    :root{
+      --bg:#0b0a12;
+      --card:rgba(255,255,255,.07);
+      --card2:rgba(255,255,255,.10);
+      --text:#f8fafc;
+      --muted:rgba(248,250,252,.72);
+      --line:rgba(255,255,255,.10);
+      --pink:#ff4d8d;
+      --pink2:#ff7ab6;
+      --violet:#a78bfa;
+      --gold:#fbbf24;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+     audio  --danger:#ef4444;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --r:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(167,139,250,.25), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, rgba(255,77,141,.20), transparent 55%),
+        radial-gradient(900px 600px at 55% 90%, rgba(251,191,36,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:20;
+      background:rgba(11,10,18,.55);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.2px;cursor:pointer}
+    .logo{
+      width:38px;height:38px;border-radius:14px;
+      background:linear-gradient(135deg,var(--pink),var(--violet));
+      box-shadow:0 14px 40px rgba(255,77,141,.18);
+      display:grid;place-items:center;
+      font-size:18px;
+    }
+    .nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .nav-links a{
+      color:var(--muted);
+      font-weight:850;
+      padding:10px 10px;border-radius:14px;
+      border:1px solid transparent;
+    }
+    .nav-links a:hover{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.05)}
+    .nav-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    /* BUTTONS */
+    .btn{
+      border:0;cursor:pointer;
+      padding:10px 14px;border-radius:14px;
+      font-weight:950;color:#140b12;
+      background:linear-gradient(135deg,var(--pink),var(--pink2));
+      box-shadow:var(--shadow);
+      display:inline-flex;gap:8px;align-items:center;
+      transition:transform .08s ease, opacity .2s ease;
+      white-space:nowrap;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn2{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .btn3{
+      background:rgba(34,197,94,.10);
+      border:1px solid rgba(34,197,94,.25);
+      color:#b6ffd8;
+      box-shadow:none;
+    }
+    .btnDanger{
+      background:rgba(239,68,68,.10);
+      border:1px solid rgba(239,68,68,.25);
+      color:#ffd2d2;
+      box-shadow:none;
+    }
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 12px;border-radius:999px;
+      font-size:12px;font-weight:950;
+      background:rgba(255,77,141,.12);
+      border:1px solid rgba(255,77,141,.25);
+      color:rgba(255,255,255,.92);
+    }
+
+    /* HERO */
+    .hero{padding:34px 0 18px}
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:stretch}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card.pad{padding:18px}
+    .glow:before{
+      content:"";
+      position:absolute;inset:-140px -140px auto auto;
+      width:340px;height:340px;border-radius:999px;
+      background:radial-gradient(circle at 35% 35%, rgba(255,77,141,.28), transparent 65%);
+      pointer-events:none;
+    }
+    h1{margin:10px 0 10px;font-size:36px;line-height:1.12;letter-spacing:-.7px}
+    .sub{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:65ch}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .hr{height:1px;background:var(--line);margin:14px 0}
+
+    /* MEMORIES (SAFE) */
+    .safe-wrap{padding:14px}
+    .safe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .safe{
+      padding:14px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+    }
+    .safe b{display:block;margin-bottom:6px}
+    .safe p{margin:0;color:var(--muted);line-height:1.65;font-size:13.5px}
+    .safe .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      background:rgba(0,0,0,.30);
+      border:1px solid rgba(255,255,255,.14);
+      color:rgba(255,255,255,.92);
+      font-size:12px;font-weight:950;
+      margin-top:10px;
+      backdrop-filter: blur(10px);
+    }
+    .safe-wide{grid-column:1 / -1}
+
+    /* SECTIONS */
+    .section{padding:10px 0 26px}
+    .section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:12px 0 10px}
+    .section-title h2{margin:0;font-size:20px}
+    .section-title span{color:var(--muted);font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .mini{
+      padding:14px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+    }
+    .mini b{display:block;margin-bottom:6px}
+    .mini p{margin:0;color:var(--muted);line-height:1.65;font-size:13.5px}
+
+    /* STORY */
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .quote{
+      padding:16px;border-radius:18px;
+      background:linear-gradient(135deg, rgba(255,77,141,.12), rgba(167,139,250,.10));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .quote h3{margin:0 0 8px;font-size:16px}
+    .quote p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+
+    /* COUNTDOWN */
+    .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+    .box{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;text-align:center;
+    }
+    .box b{display:block;font-size:20px}
+    .box small{color:var(--muted);font-weight:900}
+    .hint{color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 0}
+
+    /* WALL */
+    .wall{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{display:grid;gap:6px}
+    .field label{color:var(--muted);font-size:13px;font-weight:900}
+    input, textarea{
+      width:100%;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .list{display:grid;gap:10px}
+    .msg{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+    }
+    .msg b{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .msg time{color:var(--muted);font-size:12px;font-weight:800}
+    .msg p{margin:8px 0 0;color:var(--muted);line-height:1.6;font-size:13.5px}
+    .msg .controls{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+
+    /* TIMELINE */
+    .timeline{display:grid;gap:10px}
+    .titem{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      border-radius:18px;
+      padding:12px;
+    }
+    .titem .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .titem .top b{display:block}
+    .titem .top small{color:var(--muted);font-weight:900}
+    .titem p{margin:8px 0 0;color:var(--muted);line-height:1.6;font-size:13.5px}
+
+    /* ABOUT (MERGED) */
+    #about{scroll-margin-top:90px}
+    .aboutHero{padding:10px 0 26px}
+    .profiles{display:grid;gap:14px;margin-top:12px}
+    .profileWrap{display:grid;gap:14px}
+    .profile{
+      display:grid;
+      grid-template-columns: 200px 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .avatarBox{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:flex-start;
+      align-items:center;
+    }
+    .avatar{
+      width:160px;height:160px;
+      border-radius:18px;
+      object-fit:cover;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);
+    }
+    .nameTag{
+      width:100%;
+      text-align:center;
+      font-weight:950;
+      padding:10px 10px;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(255,77,141,.10), rgba(167,139,250,.10));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .aboutBox{
+      padding:14px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .aboutBox h2{
+      margin:0 0 8px;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .aboutBox pre{
+      margin:0;
+      white-space:pre-wrap;
+      word-break:break-word;
+      line-height:1.75;
+      color:rgba(248,250,252,.86);
+      font-family:inherit;
+      font-size:14px;
+    }
+
+    /* MODAL + TOAST */
+    .backdrop{
+      position:fixed;inset:0;z-index:50;
+      background:rgba(0,0,0,.55);
+      display:none;align-items:center;justify-content:center;
+      padding:16px;
+    }
+    .modal{
+      width:min(650px,100%);
+      background:rgba(20,16,28,.95);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:22px;
+      box-shadow:0 24px 70px rgba(0,0,0,.6);
+      overflow:hidden;
+    }
+    .modal-head{
+      padding:14px 14px 10px;
+      background:linear-gradient(135deg, rgba(255,77,141,.12), rgba(167,139,250,.10));
+      border-bottom:1px solid rgba(255,255,255,.12);
+      display:flex;justify-content:space-between;align-items:center;
+      gap:10px;
+    }
+    .modal-head b{font-size:15px}
+    .close{
+      width:40px;height:40px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      display:grid;place-items:center;
+    }
+    .modal-body{padding:14px}
+    .editArea{
+      width:100%;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+      min-height:240px;
+      resize:vertical;
+      line-height:1.65;
+    }
+
+    .toast{
+      position:fixed;left:16px;bottom:16px;z-index:60;
+      display:none;gap:10px;align-items:flex-start;
+      background:rgba(20,16,28,.95);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      box-shadow:0 24px 70px rgba(0,0,0,.6);
+      padding:12px 12px;
+      max-width:min(520px, calc(100% - 32px));
+    }
+    .dot{width:10px;height:10px;border-radius:999px;margin-top:4px;background:var(--ok)}
+    .dot.warn{background:var(--warn)}
+    .dot.danger{background:var(--danger)}
+    .toast b{display:block}
+    .toast p{margin:2px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+
+    /* FLOATING HEARTS */
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .heart{
+      position:absolute;width:10px;height:10px;
+      transform:rotate(45deg);
+      background:rgba(255,77,141,.55);
+      animation:floatUp linear infinite;
+      filter:blur(.2px);
+    }
+    .heart:before,.heart:after{
+      content:"";position:absolute;width:10px;height:10px;border-radius:50%;
+      background:inherit;
+    }
+    .heart:before{left:-5px;top:0}
+    .heart:after{left:0;top:-5px}
+    @keyframes floatUp{
+      from{transform:translateY(110vh) rotate(45deg);opacity:0}
+      15%{opacity:.9}
+      to{transform:translateY(-20vh) rotate(45deg);opacity:0}
+    }
+
+    /* ✅ Hamburger button */
+    .menuBtn{display:none}
+
+    /* ✅ Mobile Menu */
+    .mobileMenuBackdrop{
+      position:fixed; inset:0; z-index:80;
+      background:rgba(0,0,0,.55);
+      display:none;
+    }
+    .mobileMenu{
+      position:fixed; top:70px; right:16px; left:16px; z-index:90;
+      display:none;
+      background:rgba(20,16,28,.95);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:22px;
+      box-shadow:0 24px 70px rgba(0,0,0,.6);
+      overflow:hidden;
+    }
+    .mobileMenu .mmHead{
+      padding:12px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:linear-gradient(135deg, rgba(255,77,141,.12), rgba(167,139,250,.10));
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .mobileMenu .mmHead b{font-size:14px}
+    .mobileMenu .mmLinks{
+      display:grid;
+      padding:12px;
+      gap:8px;
+    }
+    .mobileMenu .mmLinks a{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      color:rgba(248,250,252,.92);
+      font-weight:900;
+    }
+    .mobileMenu .mmLinks a:hover{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(255,255,255,.16);
+    }
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .story{grid-template-columns:1fr}
+      .wall{grid-template-columns:1fr}
+      .count{grid-template-columns:repeat(2,1fr)}
+      .safe-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .menuBtn{display:inline-flex}
+      .profile{grid-template-columns:1fr}
+      .avatar{width:180px;height:180px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand" onclick="scrollToId('top')">
+        <div class="logo">❤</div>
+        <div>
+          <div id="brandLine">Annu Nishad ❤ Vinay</div>
+          <small id="brandSub">A little love website</small>
+        </div>
+      </div>
+
+      <!-- Desktop Links (Single page anchors) -->
+      <div class="nav-links">
+        <a href="#story" onclick="scrollToId('story');return false;">Story</a>
+        <a href="#memories" onclick="scrollToId('memories');return false;">Memories</a>
+        <a href="#timeline" onclick="scrollToId('timeline');return false;">Timeline</a>
+        <a href="#notes" onclick="scrollToId('notes');return false;">Notes</a>
+        <a href="#about" onclick="scrollToId('about');return false;">About</a>
+        <a href="#contact" onclick="scrollToId('contact');return false;">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn2" onclick="toggleMusic()">🎵 Music</button>
+        <button class="btn btn2" onclick="openLetter()">✍️ Edit Letter</button>
+        <button class="btn" onclick="scrollToId('notes')">💌 Leave a note</button>
+
+        <!-- Hamburger -->
+        <button class="btn btn2 menuBtn" id="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰ Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobileMenuBackdrop" id="mobileMenuBackdrop" onclick="closeMenu()"></div>
+  <div class="mobileMenu" id="mobileMenu" role="dialog" aria-modal="true">
+    <div class="mmHead">
+      <b>Menu</b>
+      <button class="btn btn2" style="padding:8px 10px" onclick="closeMenu()">✕ Close</button>
+    </div>
+    <div class="mmLinks">
+      <a href="#story" onclick="scrollToId('story'); closeMenu(); return false;">Story <span>›</span></a>
+      <a href="#memories" onclick="scrollToId('memories'); closeMenu(); return false;">Memories <span>›</span></a>
+      <a href="#timeline" onclick="scrollToId('timeline'); closeMenu(); return false;">Timeline <span>›</span></a>
+      <a href="#notes" onclick="scrollToId('notes'); closeMenu(); return false;">Notes <span>›</span></a>
+      <a href="#about" onclick="scrollToId('about'); closeMenu(); return false;">About <span>›</span></a>
+      <a href="#contact" onclick="scrollToId('contact'); closeMenu(); return false;">Contact <span>›</span></a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="top" class="container hero">
+    <div class="grid">
+      <div class="card pad glow">
+        <div class="pill">✨ Love Theme • Countdown • Notes (LocalStorage)</div>
+
+        <h1>
+          <span style="color:var(--pink2)">Annu Nishad</span>
+          & <span style="color:var(--violet)">Vinay Pratap Singh Bishnoi</span>
+        </h1>
+
+        <p class="sub">
+          A clean, single-file love website (family safe). You can write a love letter, set a special date countdown,
+          create a private timeline, and save sweet notes on this device.
+        </p>
+
+        <div class="actions">
+          <button class="btn" onclick="scrollToId('memories')">✨ Open Memories</button>
+          <button class="btn btn2" onclick="copyTitle()">🔗 Copy Title</button>
+          <button class="btn btn2" onclick="setSpecialDate()">⏳ Set Special Date</button>
+          <button class="btn btn2" onclick="scrollToId('timeline')">📅 Open Timeline</button>
+          <button class="btn btn2" onclick="scrollToId('about')">👤 About Us</button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="quote">
+          <h3>Love Letter</h3>
+          <p id="loveLetter">
+            “Annu Nishad, you are my calm in chaos. Every day with you feels like a blessing.
+            — Vinay Pratap Singh Bishnoi”
+          </p>
+          <p class="hint" style="margin-top:10px">
+            You can edit this letter by clicking <b>“Edit Letter”</b> (saved locally).
+          </p>
+        </div>
+
+        <div class="count" aria-label="Countdown">
+          <div class="box"><b id="dDays">—</b><small>Days</small></div>
+          <div class="box"><b id="dHours">—</b><small>Hours</small></div>
+          <div class="box"><b id="dMins">—</b><small>Minutes</small></div>
+          <div class="box"><b id="dSecs">—</b><small>Seconds</small></div>
+        </div>
+        <p class="hint" id="dateHint" style="margin-top:10px">Set your special date to start the countdown.</p>
+      </div>
+
+      <!-- MEMORIES -->
+      <div class="card" id="memories">
+        <div class="safe-wrap">
+          <div class="section-title" style="margin:0 0 10px">
+            <h2 style="margin:0;font-size:16px">Memories</h2>
+            <span>safe & simple</span>
+          </div>
+
+          <div class="safe-grid">
+            <div class="safe">
+              <b>First Meeting 🎮</b>
+              <p>
+                We met in <b>Free Fire</b> game on <b>25 December 2024</b>.
+                A random match… and suddenly everything felt different.
+              </p>
+              <div class="chip">Free Fire • 25 Dec 2024</div>
+            </div>
+
+            <div class="safe">
+              <b>First Talk 💬</b>
+              <p>
+                The first conversation was simple, but it stayed in the heart.
+                From that day, talking to you became my favorite part.
+              </p>
+              <div class="chip">Chat • Comfort</div>
+            </div>
+
+            <div class="safe safe-wide">
+              <b>Our Promise 🤍</b>
+              <p>
+                Soft love, real respect, and loyalty. No drama — just growth and peace.
+                We keep it private, clean, and meaningful.
+              </p>
+              <div class="chip">Private • Respect • Loyalty</div>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn2" onclick="openTimelineModal()">➕ Add Timeline Memory</button>
+            <button class="btn btn2" onclick="exportData()">⬇ Export Backup</button>
+            <button class="btn btn2" onclick="importData()">⬆ Import Backup</button>
+          </div>
+
+          <p class="hint" style="margin-top:12px">
+            Timeline, notes, and letter are saved in your phone/browser only (LocalStorage).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="container section" id="story">
+    <div class="section-title">
+      <h2>Our Story (small & sweet)</h2>
+      <span>editable sections</span>
+    </div>
+
+    <div class="cards">
+      <div class="mini">
+        <b>First Meet (Free Fire)</b>
+        <p>We met in <b>Free Fire</b> on <b>25 December 2024</b>. A small match became a big memory.</p>
+      </div>
+      <div class="mini">
+        <b>Best Thing</b>
+        <p>Comfort. Trust. And that smile that fixes everything — even without words.</p>
+      </div>
+      <div class="mini">
+        <b>Promise</b>
+        <p>I will always protect your peace, respect your dreams, and stay loyal to us.</p>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top:12px">
+      <div class="quote">
+        <h3>Why I love you</h3>
+        <p>
+          Because you’re not just “beautiful”, you are “safe”.
+          You make me want to be better — every day.
+        </p>
+      </div>
+      <div class="quote">
+        <h3>Our vibe</h3>
+        <p>
+          Soft love. Real respect. Clean energy.
+          No drama — just growth and loyalty.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="container section" id="timeline">
+    <div class="section-title">
+      <h2>Timeline</h2>
+      <span>add private memories (no photos)</span>
+    </div>
+
+    <div class="card pad">
+      <div class="actions" style="margin-top:0">
+        <button class="btn" onclick="openTimelineModal()">➕ Add Memory</button>
+        <button class="btn btn2" onclick="seedTimeline()">✨ Add Sample</button>
+        <button class="btn btnDanger" onclick="clearTimeline()">🧹 Clear Timeline</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="timeline" id="timelineList"></div>
+      <div id="timelineEmpty" class="mini" style="display:none;margin-top:10px">
+        <b>No timeline items yet</b>
+        <p>Click “Add Memory” to create your first timeline memory.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="container section" id="notes">
+    <div class="section-title">
+      <h2>Love Notes Wall</h2>
+      <span>saved locally on this device</span>
+    </div>
+
+    <div class="wall">
+      <div class="card pad">
+        <div class="pill">💌 Write a note</div>
+        <div class="field" style="margin-top:12px">
+          <label>Your Name</label>
+          <input id="nName" placeholder="Annu Nishad / Vinay ..." />
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea id="nMsg" placeholder="Write something sweet..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="addNote()">Add Note</button>
+          <button class="btn btn2" onclick="clearNotes()">Clear All</button>
+          <button class="btn btn2" onclick="exportData()">Export Backup</button>
+        </div>
+        <p class="hint">Notes are stored in <b>LocalStorage</b> (same phone/browser).</p>
+      </div>
+
+      <div class="card pad">
+        <div class="pill">📝 Notes</div>
+        <div class="list" id="notesList" style="margin-top:12px"></div>
+        <div id="emptyState" class="mini" style="margin-top:12px;display:none">
+          <b>No notes yet</b>
+          <p>Write your first note — it will show here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ ABOUT (MERGED IN SAME FILE) -->
+  <div class="container section" id="about">
+    <div class="card pad glow">
+      <div class="pill">✨ About • Two Profiles • Editable (LocalStorage)</div>
+      <div class="section-title" style="margin:10px 0 0">
+        <h2>About Us</h2>
+        <span>upar Vinay, neeche Anu</span>
+      </div>
+      <p class="sub" style="margin-top:8px">
+        Yahan dono ki profiles hain. “Edit” se text change karke save kar sakte ho.
+        (Changes sirf isi device/browser me save honge.)
+      </p>
+
+      <div class="profiles">
+        <!-- VINAY -->
+        <div class="card pad">
+          <div class="profile">
+            <div class="avatarBox">
+              <!-- ✅ Put boy image here -->
+              <!-- Option 1: If you save as vinay.jpg in same folder -->
+              <!-- <img class="avatar" src="vinay.jpg" alt="Vinay avatar"> -->
+
+              <!-- Option 2: Direct online image (you can replace later) -->
+              <img class="avatar" src="vinay.jpg" alt="Vinay avatar">
+
+              <div class="nameTag">Vinay Pratap Singh Bishnoi</div>
+              <div class="actions" style="margin-top:0;justify-content:center">
+                <button class="btn btn2" onclick="openAboutEdit('vinay')">✍️ Edit</button>
+                <button class="btn btnDanger" onclick="resetAbout('vinay')">♻ Reset</button>
+              </div>
+              <p class="hint" style="margin:0;text-align:center">Photo: <b>vinay.jpg</b> (same folder)</p>
+            </div>
+
+            <div class="aboutBox">
+              <h2>Vinay • Profile Details</h2>
+              <pre id="vinayText"></pre>
+              <p class="hint">Tip: Jo hatana ho delete karo, jo add karna ho likh do.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANU -->
+        <div class="card pad">
+          <div class="profile">
+            <div class="avatarBox">
+              <img class="avatar" src="anu.jpg" alt="Anu avatar">
+              <div class="nameTag">Anu Nishad</div>
+              <div class="actions" style="margin-top:0;justify-content:center">
+                <button class="btn btn2" onclick="openAboutEdit('anu')">✍️ Edit</button>
+                <button class="btn btnDanger" onclick="resetAbout('anu')">♻ Reset</button>
+              </div>
+              <p class="hint" style="margin:0;text-align:center">Photo: <b>anu.jpg</b> (same folder)</p>
+            </div>
+
+            <div class="aboutBox">
+              <h2>Anu • Profile Details</h2>
+              <pre id="anuText"></pre>
+              <p class="hint">Tip: Emoji/icons ko bhi change kar sakte ho.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn btn2" onclick="scrollToId('top')">↑ Back to Top</button>
+        <button class="btn" onclick="scrollToId('contact')">📩 Contact</button>
+      </div>
+      <p class="hint">⚠️ Edit/save LocalStorage me hota hai. Dusre phone me open karoge to changes nahi dikhenge.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT (SIMPLE SECTION) -->
+  <div class="container section" id="contact">
+    <div class="card pad">
+      <div class="section-title" style="margin-top:0">
+        <h2>Contact</h2>
+        <span>simple section</span>
+      </div>
+      <p class="sub">
+        Yahan tum apna WhatsApp / Instagram / Email links add kar sakte ho.
+      </p>
+      <div class="cards" style="margin-top:12px">
+        <div class="mini">
+          <b>Instagram</b>
+          <p>@your_id_here</p>
+        </div>
+        <div class="mini">
+          <b>WhatsApp</b>
+          <p>+91-XXXXXXXXXX</p>
+        </div>
+        <div class="mini">
+          <b>Email</b>
+          <p>yourmail@example.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <div>Made with ❤ for <strong>Annu Nishad</strong> & <strong>Vinay Pratap Singh Bishnoi</strong></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn2" onclick="scrollToId('top')">↑ Top</button>
+        <button class="btn btn2" onclick="downloadAsHtml()">⬇ Download Copy</button>
+        <button class="btn btn2" onclick="resetAll()">♻ Reset All</button>
+      </div>
+    </div>
+
+ <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- LETTER MODAL -->
+  <div class="backdrop" id="letterBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <b>Edit Love Letter</b>
+        <button class="close" onclick="closeLetter()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Love Letter Text</label>
+          <textarea id="letterInput" class="editArea" style="min-height:160px"></textarea>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn btn3" onclick="saveLetter()">✅ Save</button>
+          <button class="btn btn2" onclick="closeLetter()">Cancel</button>
+        </div>
+        <p class="hint">Saved locally only.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE MODAL -->
+  <div class="backdrop" id="timelineBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <b id="timelineModalTitle">Add Timeline Memory</b>
+        <button class="close" onclick="closeTimelineModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Date (YYYY-MM-DD)</label>
+          <input id="tDate" placeholder="2024-12-25" />
+        </div>
+        <div class="field">
+          <label>Title</label>
+          <input id="tTitle" placeholder="First match / First chat / Something special..." />
+        </div>
+        <div class="field">
+          <label>Details</label>
+          <textarea id="tDesc" class="editArea" placeholder="Write memory details..." style="min-height:140px"></textarea>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn btn3" onclick="saveTimelineItem()">✅ Save</button>
+          <button class="btn btn2" onclick="closeTimelineModal()">Cancel</button>
+        </div>
+        <p class="hint">Timeline is private (LocalStorage).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT EDIT MODAL -->
+  <div class="backdrop" id="aboutEditBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <b id="aboutEditTitle">Edit</b>
+        <button class="close" onclick="closeAboutEdit()">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="aboutEditInput" class="editArea" placeholder="Type here..."></textarea>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn btn3" onclick="saveAboutEdit()">✅ Save</button>
+          <button class="btn btn2" onclick="closeAboutEdit()">Cancel</button>
+        </div>
+        <p class="hint">Save karte hi About section update ho jayega.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastDot" class="dot" aria-hidden="true"></span>
+    <div>
+      <b id="toastTitle">Title</b>
+      <p id="toastText">Message</p>
+    </div>
+    <button class="btn btn2" style="margin-left:auto;padding:8px 10px" onclick="hideToast()">Close</button>
+  </div>
+
+  <script>
+    /***************
+     * STORAGE KEYS
+     ***************/
+    const K = {
+      notes: "ab_love_notes_v3",
+      date: "ab_love_date_v3",
+      letter: "ab_love_letter_v3",
+      timeline: "ab_love_timeline_v3",
+      about_vinay: "ab_about_vinay_v1",
+      about_anu: "ab_about_anu_v1"
+    };
+    const $ = (id)=>document.getElementById(id);
+
+    /***************
+     * HELPERS
+     ***************/
+    function toggleMenu(){
+      const m = $("mobileMenu");
+      const b = $("mobileMenuBackdrop");
+      const open = (m.style.display === "block");
+      if(open) return closeMenu();
+      m.style.display = "block";
+      b.style.display = "block";
+      document.body.style.overflow = "hidden";
+    }
+    function closeMenu(){
+      const m = $("mobileMenu");
+      const b = $("mobileMenuBackdrop");
+      if(m) m.style.display = "none";
+      if(b) b.style.display = "none";
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape"){
+        closeMenu();
+        closeAboutEdit();
+        closeLetter();
+        closeTimelineModal();
+      }
+    });
+    window.addEventListener("resize", ()=>{ if(window.innerWidth > 900) closeMenu(); });
+
+    /***************
+     * HEARTS EFFECT
+     ***************/
+    (function hearts(){
+      const root = $("hearts");
+      const count = 28;
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className="heart";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.animationDuration = (6 + Math.random()*7) + "s";
+        h.style.animationDelay = (-Math.random()*10) + "s";
+        h.style.opacity = (0.25 + Math.random()*0.6);
+        h.style.transform = `translateY(${110+Math.random()*40}vh) rotate(45deg)`;
+        h.style.background = `rgba(255,77,141,${0.22+Math.random()*0.55})`;
+        root.appendChild(h);
+      }
+    })();
+
+    /***************
+     * UTIL
+     ***************/
+    function readJSON(key, fallback){
+      try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch(e){ return fallback; }
+    }
+    function writeJSON(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function readText(key, fallback){
+      try{ const v = localStorage.getItem(key); return v ? v : fallback; }
+      catch(e){ return fallback; }
+    }
+    function writeText(key, value){
+      localStorage.setItem(key, value);
+    }
+    function escapeHtml(str){
+      return String(str||"").replace(/[&<>"']/g, s=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[s]));
+    }
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:"smooth"});
+    }
+
+    function toast(title, text, type="ok"){
+      $("toastTitle").textContent = title;
+      $("toastText").textContent = text;
+      const dot = $("toastDot");
+      dot.className = "dot";
+      if(type==="warn") dot.classList.add("warn");
+      if(type==="danger") dot.classList.add("danger");
+      $("toast").style.display = "flex";
+      setTimeout(()=>{ hideToast(); }, 3500);
+    }
+    function hideToast(){ $("toast").style.display = "none"; }
+
+    /***************
+     * DEFAULT ABOUT TEXTS
+     ***************/
+    const DEFAULTS = {
+      vinay:
+`👨‍👩‍👦‍👦 FAMILY
+🏠 Mere family me mummy, papa aur ek bade bhai hain.
+🏫 Meri mummy Katiyan School me principal hain.
+🏫 Mere papa Jodhpur High Secondary Government School, Bishnoi Colony me principal hain.
+🤝 Mera bada bhai Nilesh Pratap Singh Bishnoi hai.
+❤️ Main apne bade bhai se sabse zyada pyar karta hoon, aur aane wale time me woh ek successful businessman banne wale hain.
+
+📍 ABOUT ME
+📍 Main Rajasthan ke Jodhpur se hoon.
+🏡 Mera poora pata: Pathak Gali Number 3, Bishnoi Colony, Jodhpur, Rajasthan.
+🎓 Main IGNOU college me padh raha hoon aur final year me hoon.
+🧠 Main atheist hoon.
+🥗 Main non-veg nahi khata (veg preference).
+
+🏏 INTERESTS & HOBBIES
+🏏 Mujhe cricket bahut pasand hai aur Rohit Sharma mera favourite cricketer hai.
+🏍️ Mujhe bike riding ka bahut shauk hai, aur maine aaj tak lagbhag 12 states travel kiye hain.
+🧳 Mujhe travelling bahut pasand hai aur nayi-nayi jagah explore karna acha lagta hai.
+🍳 Mujhe khana banana bhi aata hai, aur mujhe khana khana aur dudh peena pasand hai.
+
+🫂 BEST FRIEND
+🫂 Mera best friend Anshul Rajput hai, jo ek bahut acha dost hai aur hamesha mera bahut zyada dhyan rakhta hai.`,
+
+      anu:
+`👨‍👩‍👦‍👦 FAMILY
+🏠 Mere family me mummy, papa aur ek bade bhai hain.
+👩‍🍳 Meri mummy housewife hain.
+🛒 Mere papa kirana store par kaam karte hain.
+🤝 Mera bada bhai Suraj Nishad hai, jo abhi bahar kaam karta hai.
+
+📍 ABOUT ME
+📍 Main Uttar Pradesh ke Jaunpur se hoon.
+🎓 Main college ki first year student hoon.
+🛕 Main religious hoon aur Bhagwan Shiv ko sabse zyada maanta/maanti hoon.
+🍗 Main non-veg khati hoon — favourite: anda aur murgi 😂🐔
+
+💖 INTERESTS
+💬 Mujhe baatein karna bahut pasand hai.
+🌙 Mujhe raat tak jagna pasand hai aur kam sona pasand hai.
+🧳 Travelling ke mamle me main abhi tak kahin nahi gayi hoon.
+☕ Mujhe khana banana aata nahi hai, lekin chai banana achhe se aata hai.
+
+🫂 BEST FRIEND
+🫂 Mere zyada friends school time ke hain.
+💞 Meri best friend Priya Nishad hai, jo mera bahut acche se dhyan rakhti hai.`
+    };
+
+    function renderAbout(){
+      $("vinayText").textContent = readText(K.about_vinay, DEFAULTS.vinay);
+      $("anuText").textContent = readText(K.about_anu, DEFAULTS.anu);
+    }
+
+    /***************
+     * LOVE LETTER
+     ***************/
+    function loadLetter(){
+      const saved = readJSON(K.letter, null);
+      if(saved){
+        $("loveLetter").textContent = saved;
+      } else {
+        const def = "“Annu Nishad, you are my calm in chaos. Every day with you feels like a blessing. — Vinay Pratap Singh Bishnoi”";
+        $("loveLetter").textContent = def;
+      }
+    }
+    function openLetter(){
+      $("letterBackdrop").style.display="flex";
+      $("letterInput").value = $("loveLetter").textContent.trim();
+    }
+    function closeLetter(){ $("letterBackdrop").style.display="none"; }
+    function saveLetter(){
+      const v = $("letterInput").value.trim();
+      if(!v) return toast("Empty","Please write something.","warn");
+      $("loveLetter").textContent = v;
+      writeJSON(K.letter, v);
+      closeLetter();
+      toast("Saved","Love letter saved on this device.","ok");
+    }
+
+    /***************
+     * NOTES
+     ***************/
+    function renderNotes(){
+      const list = readJSON(K.notes, []);
+      const wrap = $("notesList");
+      wrap.innerHTML = "";
+      $("emptyState").style.display = list.length ? "none" : "block";
+
+      list.forEach((n, idx)=>{
+        const div = document.createElement("div");
+        div.className="msg";
+        div.innerHTML = `
+          <b>${escapeHtml(n.name || "Anonymous")} <time>${escapeHtml(n.date)}</time></b>
+          <p>${escapeHtml(n.msg)}</p>
+          <div class="controls">
+            <button class="btn btn2" onclick="copyNote(${idx})">📋 Copy</button>
+            <button class="btn btn2" onclick="editNote(${idx})">✏️ Edit</button>
+            <button class="btn btnDanger" onclick="deleteNote(${idx})">🗑 Delete</button>
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function addNote(){
+      const name = $("nName").value.trim();
+      const msg = $("nMsg").value.trim();
+      if(!msg) return toast("Missing","Message likh de bhai 🙂","warn");
+
+      const list = readJSON(K.notes, []);
+      list.unshift({ name: name || "Anonymous", msg, date: new Date().toLocaleString() });
+      writeJSON(K.notes, list.slice(0, 60));
+
+      $("nMsg").value="";
+      renderNotes();
+      toast("Added","Note saved ✅","ok");
+    }
+
+    function deleteNote(i){
+      const list = readJSON(K.notes, []);
+      list.splice(i,1);
+      writeJSON(K.notes, list);
+      renderNotes();
+      toast("Deleted","Note removed.","warn");
+    }
+
+    function clearNotes(){
+      if(!confirm("Clear all notes?")) return;
+      localStorage.removeItem(K.notes);
+      renderNotes();
+      toast("Cleared","All notes cleared.","warn");
+    }
+
+    function copyNote(i){
+      const list = readJSON(K.notes, []);
+      const n = list[i];
+      if(!n) return;
+      const text = `${n.name}: ${n.msg}`;
+      (navigator.clipboard?.writeText(text) || Promise.reject()).then(()=>{
+        toast("Copied","Note copied to clipboard.","ok");
+      }).catch(()=>toast("Copy failed","Manual copy needed.","warn"));
+    }
+
+    function editNote(i){
+      const list = readJSON(K.notes, []);
+      const n = list[i];
+      if(!n) return;
+      const newMsg = prompt("Edit note text:", n.msg);
+      if(newMsg === null) return;
+      const trimmed = newMsg.trim();
+      if(!trimmed) return toast("Empty","Note cannot be empty.","warn");
+      n.msg = trimmed;
+      n.date = new Date().toLocaleString();
+      list[i] = n;
+      writeJSON(K.notes, list);
+      renderNotes();
+      toast("Updated","Note updated.","ok");
+    }
+
+    /***************
+     * TIMELINE
+     ***************/
+    let editingTimelineId = null;
+
+    function renderTimeline(){
+      const list = readJSON(K.timeline, []);
+      const wrap = $("timelineList");
+      wrap.innerHTML = "";
+      $("timelineEmpty").style.display = list.length ? "none" : "block";
+
+      const sorted = [...list].sort((a,b)=>{
+        const da = Date.parse(a.date || "") || 0;
+        const db = Date.parse(b.date || "") || 0;
+        return db - da;
+      });
+
+      sorted.forEach(item=>{
+        const div = document.createElement("div");
+        div.className="titem";
+        div.innerHTML = `
+          <div class="top">
+            <div>
+              <b>${escapeHtml(item.title || "Memory")}</b>
+              <small>${escapeHtml(item.date || "—")}</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+              <button class="btn btn2" style="padding:8px 10px" onclick="openTimelineModal('${item.id}')">✏️ Edit</button>
+              <button class="btn btnDanger" style="padding:8px 10px" onclick="deleteTimeline('${item.id}')">🗑 Delete</button>
+            </div>
+          </div>
+          <p>${escapeHtml(item.desc || "")}</p>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function openTimelineModal(id=null){
+      $("timelineBackdrop").style.display="flex";
+      editingTimelineId = id;
+
+      if(!id){
+        $("timelineModalTitle").textContent = "Add Timeline Memory";
+        $("tDate").value = "";
+        $("tTitle").value = "";
+        $("tDesc").value = "";
+      } else {
+        $("timelineModalTitle").textContent = "Edit Timeline Memory";
+        const list = readJSON(K.timeline, []);
+        const item = list.find(x=>x.id===id);
+        if(item){
+          $("tDate").value = item.date || "";
+          $("tTitle").value = item.title || "";
+          $("tDesc").value = item.desc || "";
+        }
+      }
+    }
+    function closeTimelineModal(){
+      $("timelineBackdrop").style.display="none";
+      editingTimelineId = null;
+    }
+
+    function saveTimelineItem(){
+      const date = $("tDate").value.trim();
+      const title = $("tTitle").value.trim();
+      const desc = $("tDesc").value.trim();
+
+      if(!title || !desc) return toast("Missing","Title and details required.","warn");
+      if(date && isNaN(new Date(date).getTime())) return toast("Date invalid","Use YYYY-MM-DD like 2024-12-25","warn");
+
+      const list = readJSON(K.timeline, []);
+      if(!editingTimelineId){
+        const id = Math.random().toString(36).slice(2,9);
+        list.unshift({ id, date: date || "", title, desc, createdAt: new Date().toLocaleString() });
+        writeJSON(K.timeline, list.slice(0, 120));
+        toast("Saved","Timeline memory added.","ok");
+      } else {
+        const idx = list.findIndex(x=>x.id===editingTimelineId);
+        if(idx>-1){
+          list[idx].date = date || "";
+          list[idx].title = title;
+          list[idx].desc = desc;
+          list[idx].updatedAt = new Date().toLocaleString();
+          writeJSON(K.timeline, list);
+          toast("Updated","Timeline memory updated.","ok");
+        }
+      }
+      closeTimelineModal();
+      renderTimeline();
+    }
+
+    function deleteTimeline(id){
+      const list = readJSON(K.timeline, []);
+      const next = list.filter(x=>x.id!==id);
+      writeJSON(K.timeline, next);
+      renderTimeline();
+      toast("Deleted","Timeline memory removed.","warn");
+    }
+
+    function clearTimeline(){
+      if(!confirm("Clear all timeline items?")) return;
+      localStorage.removeItem(K.timeline);
+      renderTimeline();
+      toast("Cleared","Timeline cleared.","warn");
+    }
+
+    function seedTimeline(){
+      const list = readJSON(K.timeline, []);
+      list.unshift(
+        { id:"seed1", date:"2024-12-25", title:"First Free Fire Match 🎮", desc:"We met in Free Fire on 25 December 2024. That random match became our first memory." },
+        { id:"seed2", date:"2024-12-26", title:"First Long Chat 💬", desc:"The first real chat felt easy and comfortable. Since then, talking became my favorite." }
+      );
+      writeJSON(K.timeline, list.slice(0, 120));
+      renderTimeline();
+      toast("Added","Sample timeline added.","ok");
+    }
+
+    /***************
+     * COUNTDOWN
+     ***************/
+    function setSpecialDate(){
+      const current = readJSON(K.date, null);
+      const hint = current ? `Current: ${new Date(current).toLocaleString()}` : "No date set";
+      const input = prompt(`Enter special date/time (YYYY-MM-DD HH:MM)\nExample: 2026-02-14 00:00\n\n${hint}`);
+      if(!input) return;
+      const dt = new Date(input.replace(" ", "T"));
+      if(isNaN(dt.getTime())) return toast("Wrong format","Example: 2026-02-14 00:00","warn");
+      writeJSON(K.date, dt.toISOString());
+      updateCountdown();
+      toast("Saved","Special date saved ✅","ok");
+    }
+
+    function updateCountdown(){
+      const iso = readJSON(K.date, null);
+      const hint = $("dateHint");
+      if(!iso){
+        hint.textContent = "Set your special date to start the countdown.";
+        $("dDays").textContent = $("dHours").textContent = $("dMins").textContent = $("dSecs").textContent = "—";
+        return;
+      }
+      const target = new Date(iso);
+      const now = new Date();
+      let diff = target - now;
+
+      if(diff <= 0){
+        hint.textContent = "💖 Today is the day! Happy moment ✨";
+        $("dDays").textContent = "0"; $("dHours").textContent = "0"; $("dMins").textContent = "0"; $("dSecs").textContent = "0";
+        return;
+      }
+
+      hint.textContent = `Counting down to: ${target.toLocaleString()}`;
+      const sec = Math.floor(diff/1000);
+      const days = Math.floor(sec/86400);
+      const hours = Math.floor((sec%86400)/3600);
+      const mins = Math.floor((sec%3600)/60);
+      const secs = sec%60;
+
+      $("dDays").textContent = String(days);
+      $("dHours").textContent = String(hours).padStart(2,"0");
+      $("dMins").textContent = String(mins).padStart(2,"0");
+      $("dSecs").textContent = String(secs).padStart(2,"0");
+}
+
+  
+  /***************
+     * MUSIC (FINAL)
+     ***************/
+    function toggleMusic(){
+      const a = document.getElementById("bgMusic");
+      if(!a) return alert("bgMusic audio not found");
+
+      if(a.paused){
+        a.play().catch(()=>{
+          alert("Phone silent OFF + volume UP\nFir Music button dobara dabao");
+        });
+      } else {
+        a.pause();
+      }
+    }
+
+    /* ✅ Browser unlock on first tap */
+    document.addEventListener("click", ()=>{
+      const a = document.getElementById("bgMusic");
+      if(!a) return;
+      a.muted = true;
+      a.play().catch(()=>{}).finally(()=>{
+        a.pause();
+        a.currentTime = 0;
+        a.muted = false;
+      });
+    },{ once:true });
+
+    /***************
+     * COPY TITLE
+     ***************/
+    function copyTitle(){
+      const text = "Annu Nishad ❤ Vinay Pratap Singh Bishnoi";
+      (navigator.clipboard?.writeText(text) || Promise.reject()).then(()=>{
+        toast("Copied","Title copied ✅","ok");
+      }).catch(()=>{
+        toast("Copy not supported","Manual copy: " + text,"warn");
+      });
+    }
+
+    /***************
+     * EXPORT / IMPORT BACKUP
+     ***************/
+    function exportData(){
+      const data = {
+        notes: readJSON(K.notes, []),
+        date: readJSON(K.date, null),
+        letter: readJSON(K.letter, null),
+        timeline: readJSON(K.timeline, []),
+        about_vinay: readText(K.about_vinay, DEFAULTS.vinay),
+        about_anu: readText(K.about_anu, DEFAULTS.anu)
+      };
+      const json = JSON.stringify(data, null, 2);
+      const blob = new Blob([json], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "annu-vinay-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Exported","Backup JSON downloaded.","ok");
+    }
+
+    function importData(){
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "application/json";
+      input.onchange = (e)=>{
+        const file = e.target.files && e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = ()=>{
+          try{
+            const data = JSON.parse(reader.result);
+            if(data.notes) writeJSON(K.notes, data.notes);
+            if(data.date) writeJSON(K.date, data.date);
+            if(data.letter) writeJSON(K.letter, data.letter);
+            if(data.timeline) writeJSON(K.timeline, data.timeline);
+
+            if(data.about_vinay) writeText(K.about_vinay, data.about_vinay);
+            if(data.about_anu) writeText(K.about_anu, data.about_anu);
+
+            loadLetter();
+            renderNotes();
+            renderTimeline();
+            updateCountdown();
+            renderAbout();
+            toast("Imported","Backup restored ✅","ok");
+          }catch(err){
+            toast("Import failed","Invalid JSON file.","danger");
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    /***************
+     * DOWNLOAD HTML COPY
+     ***************/
+    function downloadAsHtml(){
+      const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:"text/html"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "annu-nishad-vinay-love.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Downloaded","HTML file saved.","ok");
+    }
+
+    /***************
+     * RESET ALL
+     ***************/
+    function resetAll(){
+      if(!confirm("Reset everything (letter, notes, timeline, date, about)?")) return;
+      localStorage.removeItem(K.notes);
+      localStorage.removeItem(K.date);
+      localStorage.removeItem(K.letter);
+      localStorage.removeItem(K.timeline);
+      localStorage.removeItem(K.about_vinay);
+      localStorage.removeItem(K.about_anu);
+      loadLetter();
+      renderNotes();
+      renderTimeline();
+      updateCountdown();
+      renderAbout();
+      toast("Reset","All data cleared.","warn");
+    }
+
+    /***************
+     * ABOUT EDIT (LOCALSTORAGE)
+     ***************/
+    let aboutEditing = null;
+
+    function openAboutEdit(who){
+      aboutEditing = who;
+      $("aboutEditBackdrop").style.display = "flex";
+      $("aboutEditTitle").textContent = (who === "vinay") ? "Edit: Vinay Profile" : "Edit: Anu Profile";
+      const current = (who === "vinay") ? readText(K.about_vinay, DEFAULTS.vinay) : readText(K.about_anu, DEFAULTS.anu);
+      $("aboutEditInput").value = current;
+    }
+    function closeAboutEdit(){
+      $("aboutEditBackdrop").style.display = "none";
+      aboutEditing = null;
+    }
+    function saveAboutEdit(){
+      if(!aboutEditing) return;
+      const v = $("aboutEditInput").value.trim();
+      if(!v) return toast("Empty","Text empty nahi chhod sakte.","warn");
+      if(aboutEditing === "vinay") writeText(K.about_vinay, v);
+      if(aboutEditing === "anu") writeText(K.about_anu, v);
+      renderAbout();
+      closeAboutEdit();
+      toast("Saved","About updated ✅","ok");
+    }
+    function resetAbout(who){
+      if(!confirm("Reset this profile to default?")) return;
+      if(who === "vinay") localStorage.removeItem(K.about_vinay);
+      if(who === "anu") localStorage.removeItem(K.about_anu);
+      renderAbout();
+      toast("Reset","Default restored.","warn");
+    }
+
+    /***************
+     * INIT
+     ***************/
+    loadLetter();
+    renderNotes();
+    renderTimeline();
+    updateCountdown();
+    renderAbout();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
